@@ -1,0 +1,14 @@
+{
+  "name": "d0s-database",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node scripts/demo-encrypted.mjs"
+  }
+}

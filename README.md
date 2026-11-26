@@ -1,15 +1,30 @@
 # DØS / ResoArc
 
-v0.9 Developer Preview — 独立監査前のレビュー募集版
+**v0.9 Developer Preview — 独立監査前のレビュー募集版**
 
-DØS is the data-management project used by UNØ. This initial source-review snapshot contains the standalone Rust encrypted-v2 format inspector. It is read-only and structural: it does not perform authenticated decryption, guarantee integrity, or provide a standalone production database. The integrated runtime is planned for the companion [UNØ repository](https://github.com/resoarc/uno).
+DØS is an experimental append-only data-management engine. This standalone source-review snapshot includes a Node.js local encrypted-v2 storage prototype, atomic conditional writes, namespace snapshots, a scoped store API, synthetic tests and a Rust read-only structural inspector. No external npm packages are required by this selected JavaScript snapshot.
+
+## Try locally
+
+Node.js 20 or later:
+
+```sh
+npm test
+npm run demo
+```
+
+The demo creates a temporary synthetic database, exercises the scoped store and cleans up. The original legacy plaintext engine is included for compatibility tests only; never use it for new or sensitive data. The Rust inspector checks structure, not authenticated decryption or integrity:
 
 ```sh
 cargo test --manifest-path rust/d0s-core/Cargo.toml
 ```
 
-Use synthetic data in isolated local environments only. No production use, confidential data, public listener or independent security certification. The full standalone engine and installers are not included in this initial snapshot.
+Internal Windows acceptance of the selected JS source: 73 passed, 0 failed, 3 skipped (76 total); synthetic demo passed. These results are not independent certification. The standalone off-host Witness, external key custody, operator/recovery tooling and full deployment system are outside this snapshot. Do not use real data, production deployments, secrets or public-facing servers. No signed executable is distributed here.
 
-レビュー募集: https://github.com/resoarc/resoarc-site/issues/120
+Integrated Rust runtime: https://github.com/resoarc/uno
+Review discussion: https://github.com/resoarc/resoarc-site/issues/120
+Project site: https://un0.resoarc.com/
 
-Private security reporting: resoarc0001@gmail.com. Do not send working credentials or confidential data. License: Apache-2.0 for original contributions; see LICENSE and NOTICE.
+Private security reports: resoarc0001@gmail.com; do not post vulnerability details publicly or send confidential data or working credentials.
+
+Original project contributions: Apache-2.0; see LICENSE and NOTICE. This is a source-review snapshot, not a production database release.
